@@ -67,3 +67,23 @@ body::before,body::after{animation:borderSlide 3.2s linear infinite;background-s
 .head h2::after{content:" ❋";color:var(--marigold);display:inline-block;animation:mandalaSpin 9s linear infinite}
 .marigold{position:fixed;top:-40px;z-index:65;pointer-events:none;width:16px;height:16px;border-radius:50% 0 50% 50%;
  background:radial-gradient(circle at 35% 35%,#fde68a,var(--marigold) 55%,var(--accent));animation:marigoldFall linear infinite;opacity:.9}
+/* Nature frame: vines, ferns, moss, stones, neem */
+body::before,body::after{display:none!important}
+header{top:0}
+.vines{position:fixed;inset:0;z-index:66;pointer-events:none;border:14px solid transparent;
+ border-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='28'%3E%3Cpath d='M0 14 Q30 2 60 14 T120 14' fill='none' stroke='%233f6212' stroke-width='2.5'/%3E%3Cpath d='M18 10 q8-10 16-4 q-6 10-16 4M58 18 q10 8 18 2 q-8-9-18-2M94 9 q8-9 15-3 q-6 9-15 3' fill='%2365a30d'/%3E%3C/svg%3E") 28 round;opacity:.9}
+.neem-tree{position:fixed;left:-30px;bottom:0;height:96vh;z-index:1;pointer-events:none;filter:drop-shadow(16px 20px 28px rgba(60,40,10,.25))}
+main,section,footer,.marquee{position:relative;z-index:3}
+.portrait{border:none;outline:none;border-radius:190px 190px 28px 28px;overflow:visible}
+.portrait img{object-position:center 28%;border-radius:190px 190px 28px 28px;border:3px solid #a16207;box-shadow:0 0 0 7px rgba(245,158,11,.35),0 0 0 12px rgba(63,98,18,.28),0 30px 60px rgba(60,40,10,.3)}
+.portrait::before{content:"🌿 🪨 🌿";position:absolute;left:50%;transform:translateX(-50%);bottom:-18px;z-index:4;font-size:28px;letter-spacing:8px;text-shadow:0 4px 10px rgba(0,0,0,.25)}
+.portrait::after{content:"🌿";position:absolute;top:-16px;right:8px;z-index:4;font-size:38px;transform:rotate(24deg)}
+.head h2::before{content:"🌿 ";font-size:.62em}
+.head{border-bottom:none;background:linear-gradient(90deg,rgba(101,163,13,.22),transparent 65%);border-left:5px solid #65a30d;border-radius:0 18px 18px 0;padding:18px 22px}
+.marigold{width:11px!important;height:20px!important;border-radius:90% 4px 90% 4px;background:linear-gradient(180deg,#84cc16,#3f6212);opacity:.82}
+/* text gradient reveal left to right */
+.reveal{opacity:1;transform:none;background:linear-gradient(90deg,var(--ink) 0%,var(--ink) 42%,var(--accent) 50%,transparent 58%);background-size:240% 100%;background-position:110% 0;-webkit-background-clip:text;background-clip:text;color:transparent;transition:background-position 1.6s ease}
+.reveal.show{background-position:0 0}
+.card.reveal,.skill.reveal,.cert.reveal,.job.reveal,.stat.reveal{background:rgba(255,255,255,.62);-webkit-background-clip:initial;background-clip:initial;color:var(--ink);opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s ease}
+.card.reveal.show,.skill.reveal.show,.cert.reveal.show,.job.reveal.show,.stat.reveal.show{opacity:1;transform:none}
+@media(max-width:900px){.neem-tree{opacity:.35;left:-150px}.vines{border-width:9px}}
