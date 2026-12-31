@@ -618,3 +618,4 @@ body,a,button{cursor:none}
 #cursor-ring.happy{border-color:#fbbf24;background:rgba(251,191,36,.16);animation:pulse .6s ease}
 @keyframes pulse{50%{scale:1.18}}
 #cursor-ring.happy{animation:none;scale:1.12}
+#cursor-ring.happy{scale:1}
