@@ -15,3 +15,6 @@ addEventListener('scroll',()=>{document.querySelector('header').classList.toggle
 // banyan becomes clearer at Let's Connect
 const contactEl=document.querySelector('.contact');
 if(contactEl)new IntersectionObserver(es=>es.forEach(e=>document.body.classList.toggle('at-contact',e.isIntersecting)),{threshold:.35}).observe(contactEl);
+// same clear-tree transition at beginning
+const heroEl=document.querySelector('.hero');
+if(heroEl)new IntersectionObserver(es=>es.forEach(e=>document.body.classList.toggle('at-hero',e.isIntersecting)),{threshold:.35}).observe(heroEl);
