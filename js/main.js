@@ -12,3 +12,6 @@ m.style.animationDelay=(-Math.random()*14)+'s';const sz=9+Math.random()*14;m.sty
 if(i%2)m.classList.add('leafy');document.body.appendChild(m)}
 // header scroll animation
 addEventListener('scroll',()=>{document.querySelector('header').classList.toggle('scrolled',scrollY>40)},{passive:true});
+// banyan becomes clearer at Let's Connect
+const contactEl=document.querySelector('.contact');
+if(contactEl)new IntersectionObserver(es=>es.forEach(e=>document.body.classList.toggle('at-contact',e.isIntersecting)),{threshold:.35}).observe(contactEl);

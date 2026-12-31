@@ -151,3 +151,11 @@ main,section{position:relative;z-index:4}
 .contact h2{font-size:clamp(56px,9vw,110px)}
 .contact p{font-size:20px}
 footer{background:#fff7e8;margin:0 calc(50% - 50vw);padding:28px 4vw}
+/* Fix contact text visibility; banyan clears on contact, no new image */
+.contact{background:linear-gradient(180deg,rgba(255,247,232,.15),rgba(194,65,12,.22))}
+.contact,.contact h2,.contact p{color:var(--ink)!important;-webkit-text-fill-color:var(--ink)}
+.contact.reveal{background:linear-gradient(180deg,rgba(255,247,232,.15),rgba(194,65,12,.22));-webkit-background-clip:initial;background-clip:initial;color:var(--ink)}
+.banyan{transition:opacity 1.4s ease,filter 1.4s ease,left 1.4s ease}
+body.at-contact .banyan{opacity:.96;filter:blur(0) saturate(1);left:-50px}
+body.at-contact .fog{opacity:.35}
+.fog{transition:opacity 1.4s ease}
