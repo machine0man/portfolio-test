@@ -500,6 +500,11 @@ function resume(){if(!stopped){clearInterval(timer);timer=setInterval(next,2000)
 document.querySelectorAll('.toggle-btn').forEach(b=>b.addEventListener('click',()=>{stopped=true;pause()}));
 document.querySelectorAll('[id$="-skills"],.toggle-buttons').forEach(e=>{e.addEventListener('mouseenter',pause);e.addEventListener('mouseleave',resume)});
 })();
+</script><script>
+// Click particles + reveal
+document.addEventListener('click',e=>{for(let i=0;i<14;i++){const d=document.createElement('div');d.className='click-particle';d.style.left=e.clientX+'px';d.style.top=e.clientY+'px';d.style.setProperty('--x',(Math.random()*160-80)+'px');d.style.setProperty('--y',(Math.random()*160-80)+'px');document.body.appendChild(d);setTimeout(()=>d.remove(),750)}});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('inview')}),{threshold:.15});
+document.querySelectorAll('section,.project-card').forEach(e=>{e.classList.add('reveal');io.observe(e)});
 </script></body>
 
 </html>

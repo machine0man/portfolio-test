@@ -598,3 +598,8 @@ p{font-size:17px}
 .toggle-btn.active.category-tech{background:rgba(251,191,36,.35)!important;color:#fcd34d}
 [id$="-skills"]:hover,.skills-grid:hover{box-shadow:0 0 0 1px rgba(94,234,212,.5),0 0 42px rgba(94,234,212,.35);background:radial-gradient(600px 300px at 50% 0%,rgba(94,234,212,.16),transparent);border-radius:20px;transition:all .35s}
 [id$="-skills"]:hover,.skills-grid:hover{box-shadow:none;background:radial-gradient(ellipse at center,rgba(94,234,212,.28),rgba(96,165,250,.14) 55%,transparent 78%);filter:drop-shadow(0 0 34px rgba(94,234,212,.35))}
+.click-particle{position:fixed;width:7px;height:7px;border-radius:50%;background:#5eead4;pointer-events:none;z-index:9999;animation:burst .75s ease-out forwards}
+@keyframes burst{to{transform:translate(var(--x),var(--y)) scale(0);opacity:0}}
+.reveal{opacity:0;transform:translateY(26px);transition:all .8s ease}
+.reveal.inview{opacity:1;transform:none}
+@media(max-width:700px){.reveal{transform:translateY(14px)}}
