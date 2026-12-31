@@ -613,3 +613,7 @@ body,a,button{cursor:none}
 #cursor-ring::after{display:none}
 #cursor-dot{position:fixed;top:0;left:0;width:6px;height:6px;background:#5eead4;border-radius:50%;box-shadow:0 0 12px #5eead4;pointer-events:none;z-index:10001}
 @media(pointer:coarse){#cursor-dot{display:none}}
+#cursor-ring{transition:border-color .3s,background .3s,width .2s,height .2s}
+#cursor-ring.sad{border-color:#60a5fa;background:rgba(96,165,250,.10)}
+#cursor-ring.happy{border-color:#fbbf24;background:rgba(251,191,36,.16);animation:pulse .6s ease}
+@keyframes pulse{50%{scale:1.18}}
