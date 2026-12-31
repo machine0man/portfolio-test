@@ -607,3 +607,6 @@ p{font-size:17px}
 #cursor-ring.big{width:56px;height:56px;background:rgba(94,234,212,.14)}
 body{cursor:crosshair}a,button{cursor:pointer}
 @media(pointer:coarse){#cursor-ring{display:none}}
+body,a,button{cursor:none}
+#cursor-ring::after{content:'';position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;background:#5eead4;border-radius:50%;box-shadow:0 0 12px #5eead4}
+@media(pointer:coarse){body,a,button{cursor:auto}}
