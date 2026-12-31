@@ -167,3 +167,5 @@ body.at-hero .fog{opacity:.45}
 /* Banyan connected to top */
 .banyan{top:-2vh;bottom:auto;height:104vh;object-fit:cover;object-position:left top}
 body.at-contact .banyan,body.at-hero .banyan{top:-2vh}
+.banyan{top:0;height:112vh;left:-70px}
+body.at-hero .banyan,body.at-contact .banyan{left:-45px}
