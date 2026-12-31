@@ -603,3 +603,7 @@ p{font-size:17px}
 .reveal{opacity:0;transform:translateY(26px);transition:all .8s ease}
 .reveal.inview{opacity:1;transform:none}
 @media(max-width:700px){.reveal{transform:translateY(14px)}}
+#cursor-ring{position:fixed;top:0;left:0;width:36px;height:36px;border:2px solid rgba(94,234,212,.85);border-radius:50%;pointer-events:none;z-index:10000;transition:width .2s,height .2s,background .2s}
+#cursor-ring.big{width:56px;height:56px;background:rgba(94,234,212,.14)}
+body{cursor:crosshair}a,button{cursor:pointer}
+@media(pointer:coarse){#cursor-ring{display:none}}
