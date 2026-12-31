@@ -35,3 +35,11 @@ footer{text-align:center;color:var(--dim);padding:36px}
  #skills{margin-top:-8px}
  #skills .skills{flex-direction:row;align-items:center}
 }
+/* Skills grid right of profile */
+@media(min-width:1000px){
+ .hero{grid-template-columns:1.05fr .75fr .9fr;align-items:start;gap:28px}
+ #skills{padding:0}
+ #skills h2{font-size:34px}
+ #skills .skills{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+ #skills .skill{padding:12px 8px;text-align:center}
+}
