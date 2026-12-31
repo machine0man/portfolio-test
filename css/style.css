@@ -586,3 +586,4 @@ h3,.navbar a,button{font-family:Inter,sans-serif;font-weight:600}
 p{font-size:17px}
 /* Arch profile */
 .about-image img,.profile-img,img[src*="imgimg"]{border-radius:180px 180px 24px 24px!important;border:2px solid rgba(94,234,212,.65);box-shadow:0 24px 60px rgba(0,0,0,.38);object-fit:cover;object-position:center 22%}
+.about-image img,.profile-img,img[src*="imgimg"]{border-radius:28px!important}
