@@ -30,3 +30,40 @@ footer{padding:28px 0;color:var(--muted);display:flex;justify-content:space-betw
 /* slow elegant reveal like artisan sites */
 .reveal{opacity:0;transform:translateY(36px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.8,.2,1)}.reveal.show{opacity:1;transform:none}
 @media(max-width:900px){.hero,.grid,.certs{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.job{grid-template-columns:1fr;gap:8px}.links a:not(.hire){display:none}}
+
+/* Indian-inspired theme */
+@import url('https://fonts.googleapis.com/css2?family=Yatra+One&family=Poppins:wght@400;500;600;700&display=swap');
+:root{--paper:#fff7e8;--ink:#3b1408;--muted:#7a4a2b;--line:#e7c48a;--accent:#c2410c;--marigold:#f59e0b;--rani:#be185d;--teal:#0f766e}
+body{font-family:Poppins,sans-serif;background:
+ radial-gradient(circle at 12% 8%,rgba(245,158,11,.22),transparent 34%),
+ radial-gradient(circle at 88% 18%,rgba(190,24,93,.14),transparent 36%),
+ radial-gradient(circle at 50% 92%,rgba(15,118,110,.13),transparent 40%),var(--paper)}
+body::before,body::after{content:"";position:fixed;left:0;right:0;height:18px;z-index:70;pointer-events:none;
+ background:repeating-linear-gradient(45deg,var(--accent) 0 12px,var(--marigold) 12px 24px,var(--rani) 24px 36px,var(--teal) 36px 48px)}
+body::before{top:0}body::after{bottom:0}
+h1,.head h2,.logo,.card h3,.job h3,.cert b,.contact h2{font-family:'Yatra One',serif;font-weight:400}
+h1 em{color:var(--rani)} .kicker{color:var(--teal)}
+header{background:rgba(255,247,232,.92);border-bottom:3px double var(--accent);top:18px}
+.hero{padding-top:168px}
+.portrait{border:4px double var(--accent);outline:3px solid var(--marigold);outline-offset:6px;border-radius:190px 190px 28px 28px}
+.btn{border-radius:999px 999px 999px 6px}.btn.primary{background:linear-gradient(135deg,var(--accent),var(--rani));border-color:transparent}
+.card,.skill,.cert,.job{border:2px solid var(--line);background:rgba(255,255,255,.62)}
+.card{border-radius:22px 22px 22px 6px;padding:10px}.card img{border-radius:16px}
+.marquee{background:var(--ink);color:#fde68a;border:none}
+.tag{color:var(--rani);border-color:rgba(190,24,93,.45);background:rgba(245,158,11,.14)}
+.stat b{color:var(--accent)} .when{color:var(--teal)}
+.contact{border:3px double var(--accent);border-radius:28px;background:rgba(255,255,255,.55)}
+/* paisley-ish pattern band */
+section .head{border-bottom:6px double var(--line);padding-bottom:20px}
+/* Indian animations: marigold fall, mandala spin, diya glow */
+@keyframes marigoldFall{0%{transform:translateY(-10vh) rotate(0)}100%{transform:translateY(110vh) rotate(340deg)}}
+@keyframes mandalaSpin{to{transform:rotate(360deg)}}
+@keyframes diyaGlow{0%,100%{box-shadow:0 0 22px rgba(245,158,11,.35)}50%{box-shadow:0 0 46px rgba(245,158,11,.75)}}
+@keyframes borderSlide{to{background-position:96px 0}}
+body::before,body::after{animation:borderSlide 3.2s linear infinite;background-size:96px 18px}
+.portrait{animation:diyaGlow 3.4s ease-in-out infinite}
+.floatcard{animation:diyaGlow 3.4s ease-in-out infinite}
+.card:hover,.skill:hover,.cert:hover{transform:translateY(-6px) rotate(-.6deg)}
+.head h2::after{content:" ❋";color:var(--marigold);display:inline-block;animation:mandalaSpin 9s linear infinite}
+.marigold{position:fixed;top:-40px;z-index:65;pointer-events:none;width:16px;height:16px;border-radius:50% 0 50% 50%;
+ background:radial-gradient(circle at 35% 35%,#fde68a,var(--marigold) 55%,var(--accent));animation:marigoldFall linear infinite;opacity:.9}
