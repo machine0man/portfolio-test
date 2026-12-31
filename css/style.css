@@ -1,9 +1,9 @@
 /* ===== Root Variables ===== */
 :root {
-    --bg-main: #0b1220;
+    --bg-main: #182233;
     --bg-card: #0000000d;
-    --accent: #2dd4bf;
-    --text-main: #f1f5f9;
+    --accent: #5eead4;
+    --text-main: #e6edf7;
     --text-dim: #a8b3c7;
     --border: #1e3a4c;
     --navbar-bg: rgba(255, 255, 255, 0.1);
@@ -15,7 +15,7 @@
 .light-theme {
     --bg-main: #f8fafc;
     --bg-card: rgba(255, 255, 255, 0.95);
-    --accent: #2dd4bf;
+    --accent: #5eead4;
     --text-main: #0f172a;
     --text-dim: #475569;
     --border: #cbd5e1;
@@ -568,3 +568,6 @@ html{scroll-behavior:smooth}h1,h2{letter-spacing:-.02em}a,button{transition:all 
 ::selection{background:#22c55e;color:#06281a}
 
 body{background:radial-gradient(1000px 600px at 20% 0%,rgba(45,212,191,.12),transparent),#0b1220}
+
+body{background:linear-gradient(160deg,#1b2a44 0%,#162033 45%,#12262b 100%)}
+#bg-canvas{background:radial-gradient(900px 550px at 15% 0%,rgba(94,234,212,.14),transparent 60%),radial-gradient(800px 500px at 90% 20%,rgba(96,165,250,.12),transparent 60%),linear-gradient(160deg,#1b2a44,#162033 50%,#12262b)}
