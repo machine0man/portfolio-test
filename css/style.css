@@ -169,3 +169,6 @@ body.at-hero .fog{opacity:.45}
 body.at-contact .banyan,body.at-hero .banyan{top:-2vh}
 .banyan{top:0;height:112vh;left:-70px}
 body.at-hero .banyan,body.at-contact .banyan{left:-45px}
+/* Header no hard edge on scroll */
+header,header.scrolled{background:linear-gradient(180deg,rgba(255,247,232,.94) 0%,rgba(255,247,232,.78) 55%,rgba(255,247,232,0) 100%);border-bottom:none;box-shadow:none;backdrop-filter:blur(10px);-webkit-mask-image:linear-gradient(180deg,#000 62%,transparent);mask-image:linear-gradient(180deg,#000 62%,transparent);padding-bottom:26px}
+header.scrolled .nav{padding:12px 0}
