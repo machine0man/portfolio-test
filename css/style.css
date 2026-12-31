@@ -625,3 +625,5 @@ body,a,button{cursor:none}
 @keyframes heartbeat{0%,100%{box-shadow:0 0 0 0 rgba(251,191,36,.28)}50%{box-shadow:0 0 0 18px rgba(251,191,36,0)}}
 #cursor-ring.happy{animation:heartbeat 1s ease-in-out infinite}
 @keyframes heartbeat{0%,100%{box-shadow:0 0 0 0 rgba(251,191,36,.30)}30%{box-shadow:0 0 0 16px rgba(251,191,36,0)}}
+body{transition:background 1s}
+body.bg-burst{background:radial-gradient(circle at 50% 40%,rgba(251,191,36,.28),transparent 60%),linear-gradient(160deg,#24344f,#162033 50%,#17303a)}
