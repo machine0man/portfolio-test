@@ -575,3 +575,4 @@ body{background:linear-gradient(160deg,#1b2a44 0%,#162033 45%,#12262b 100%)}
 html.light-theme body{background:linear-gradient(160deg,#f4f8fb,#e8f2f1 55%,#eef4ff);color:#0f172a}
 html.light-theme #bg-canvas{background:radial-gradient(900px 550px at 15% 0%,rgba(13,148,136,.14),transparent 60%),linear-gradient(160deg,#f4f8fb,#e8f2f1 55%,#eef4ff)}
 html.light-theme{--accent:#0d9488;--text-main:#0f172a;--text-dim:#475569}
+html.light-theme header,html.light-theme .navbar{background:rgba(255,255,255,.55)!important;backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border:1px solid rgba(255,255,255,.7);box-shadow:0 8px 32px rgba(15,23,42,.12)}
