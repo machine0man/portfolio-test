@@ -43,3 +43,17 @@ footer{text-align:center;color:var(--dim);padding:36px}
  #skills .skills{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
  #skills .skill{padding:12px 8px;text-align:center}
 }
+/* About left, Skills right like reference */
+.about-skills-layout{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start;max-width:1280px;margin:auto;padding:110px 32px 50px}
+.about-col{text-align:center}
+.section-title,#skills h2{text-align:left;font-size:34px;border-bottom:2px solid #22c55e;display:inline-block;padding-bottom:6px}
+.photo.circle{width:320px;height:320px;border-radius:50%;overflow:hidden;margin:28px auto;border:2px solid #22c55e}
+.photo.circle img{width:100%;height:100%;object-fit:cover;object-position:center 20%}
+.about-col h1{font-size:44px;margin:10px 0}
+.about-col .lead{text-align:center;line-height:1.75}
+.about-col .btns{justify-content:center}
+#skills{padding:0}
+#skills .skills{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+#skills .skill{border:1.5px solid #22c55e;border-radius:14px;padding:22px 10px;text-align:center;background:rgba(255,255,255,.03)}
+#skills .skill img{width:56px;height:56px;object-fit:contain}
+@media(max-width:900px){.about-skills-layout{grid-template-columns:1fr}#skills .skills{grid-template-columns:repeat(3,1fr)}}
