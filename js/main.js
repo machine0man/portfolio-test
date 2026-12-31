@@ -1,25 +1,45 @@
-// Autumn leaves + dandelion seeds, back and front layers
+// Autumn leaves + dandelion seeds — slow, curved, natural flight, 3D depth
+let mouseX=0,mouseY=0;addEventListener('pointermove',e=>{mouseX=(e.clientX/innerWidth-.5);mouseY=(e.clientY/innerHeight-.5)});
 function makeLayer(id,count,front){
  const c=document.getElementById(id),x=c.getContext('2d');let W,H,P=[];
- const colors=['#c2410c','#ea580c','#d97706','#b45309','#9a3412','#f59e0b'];
+ const colors=['#9a3412','#c2410c','#ea580c','#d97706','#b45309','#f59e0b','#a16207'];
  function resize(){W=c.width=innerWidth;H=c.height=innerHeight}
  addEventListener('resize',resize);resize();
- for(let i=0;i<count;i++){const dandelion=Math.random()<.32;
-  P.push({x:Math.random()*W,y:Math.random()*H,s:front?14+Math.random()*30:7+Math.random()*16,
-  vy:.35+Math.random()*.9,vx:-.6+Math.random()*1.1,rot:Math.random()*6.28,vr:(Math.random()-.5)*.03,
-  sway:Math.random()*6.28,swaySpeed:.008+Math.random()*.02,color:colors[i%colors.length],dandelion,alpha:front?.55+Math.random()*.4:.35+Math.random()*.45})}
- function leaf(p){x.save();x.translate(p.x,p.y);x.rotate(p.rot);x.globalAlpha=p.alpha;x.fillStyle=p.color;
-  x.beginPath();x.moveTo(0,-p.s);x.bezierCurveTo(p.s*.85,-p.s*.35,p.s*.65,p.s*.75,0,p.s);x.bezierCurveTo(-p.s*.65,p.s*.75,-p.s*.85,-p.s*.35,0,-p.s);x.fill();
-  x.strokeStyle='rgba(90,40,10,.55)';x.lineWidth=1.2;x.beginPath();x.moveTo(0,-p.s);x.lineTo(0,p.s*1.15);x.stroke();x.restore()}
- function seed(p){x.save();x.translate(p.x,p.y);x.rotate(p.rot);x.globalAlpha=p.alpha;x.strokeStyle='rgba(255,252,245,.95)';x.lineWidth=1.1;
-  for(let a=0;a<12;a++){const t=a/12*6.28;x.beginPath();x.moveTo(0,0);x.lineTo(Math.cos(t)*p.s,Math.sin(t)*p.s*.72);x.stroke()}
-  x.beginPath();x.moveTo(0,0);x.lineTo(0,p.s*1.25);x.stroke();x.fillStyle='#8a6a4a';x.beginPath();x.ellipse(0,p.s*1.35,2.2,4,0,0,7);x.fill();x.restore()}
- (function tick(){x.clearRect(0,0,W,H);P.forEach(p=>{p.sway+=p.swaySpeed;p.x+=p.vx+Math.sin(p.sway)*.8;p.y+=p.vy;p.rot+=p.vr;
-  if(p.y>H+50){p.y=-50;p.x=Math.random()*W} if(p.x<-60)p.x=W+50; if(p.x>W+60)p.x=-50;
-  p.dandelion?seed(p):leaf(p)});requestAnimationFrame(tick)})();
+ for(let i=0;i<count;i++){const dandelion=Math.random()<.3;const depth=front?.65+Math.random()*.35:.15+Math.random()*.5;
+  P.push({x:Math.random()*W,y:Math.random()*H,depth,
+  s:(dandelion?5+Math.random()*7:5+Math.random()*9)*(0.55+depth), // small leaves
+  t:Math.random()*1000,phase:Math.random()*6.28,phase2:Math.random()*6.28,
+  fall:.10+Math.random()*.22,drift:(Math.random()-.35)*.22,curve:.35+Math.random()*.75,curveSpeed:.0016+Math.random()*.0028,
+  rot:Math.random()*6.28,vr:(Math.random()-.5)*.006,flip:Math.random()*6.28,flipSpeed:.008+Math.random()*.014,
+  color:colors[i%colors.length],dandelion,alpha:(front?.5:.28)+depth*.45})}
+ function leaf(p,px,py){const squash=Math.abs(Math.cos(p.flip))*.82+.18; // 3D flip
+  x.save();x.translate(px,py);x.rotate(p.rot);x.scale(squash,1);x.globalAlpha=p.alpha;
+  const g=x.createLinearGradient(0,-p.s,0,p.s);g.addColorStop(0,p.color);g.addColorStop(1,'#7c2d12');x.fillStyle=g;
+  // maple-ish pointed leaf
+  x.beginPath();const s=p.s;
+  x.moveTo(0,-s);x.lineTo(s*.28,-s*.38);x.lineTo(s*.92,-s*.55);x.lineTo(s*.55,-s*.05);x.lineTo(s*.95,s*.28);x.lineTo(s*.38,s*.34);x.lineTo(s*.45,s*.9);x.lineTo(0,s*.55);x.lineTo(-s*.45,s*.9);x.lineTo(-s*.38,s*.34);x.lineTo(-s*.95,s*.28);x.lineTo(-s*.55,-s*.05);x.lineTo(-s*.92,-s*.55);x.lineTo(-s*.28,-s*.38);x.closePath();x.fill();
+  x.strokeStyle='rgba(70,30,8,.6)';x.lineWidth=.8;x.beginPath();x.moveTo(0,-s*.8);x.lineTo(0,s*1.25);x.stroke();x.restore()}
+ function seed(p,px,py){x.save();x.translate(px,py);x.rotate(Math.sin(p.flip)*.35);x.globalAlpha=p.alpha;
+  x.strokeStyle='rgba(255,253,247,.95)';x.lineWidth=.8;
+  for(let a=0;a<16;a++){const t=a/16*6.283;const len=p.s*(0.85+Math.sin(t*3+p.flip)*.12);
+   x.beginPath();x.moveTo(0,0);x.quadraticCurveTo(Math.cos(t)*len*.55,Math.sin(t)*len*.4-1.5,Math.cos(t)*len,Math.sin(t)*len*.68);x.stroke();
+   x.beginPath();x.arc(Math.cos(t)*len,Math.sin(t)*len*.68,1,0,7);x.fillStyle='rgba(255,253,247,.9)';x.fill()}
+  x.beginPath();x.moveTo(0,0);x.quadraticCurveTo(1.5,p.s*.7,0,p.s*1.35);x.strokeStyle='rgba(120,90,60,.85)';x.stroke();
+  x.fillStyle='#7a5a38';x.beginPath();x.ellipse(0,p.s*1.45,1.8,3.6,0,0,7);x.fill();x.restore()}
+ (function tick(){x.clearRect(0,0,W,H);
+  P.forEach(p=>{p.t+=1;
+   // slow curved flight: layered sine curves + gentle wind gusts, not straight falling
+   const gust=Math.sin(p.t*.0016+p.phase2)*.22;
+   p.x+=p.drift+gust+Math.sin(p.t*p.curveSpeed*6.28+p.phase)*p.curve*.55;
+   p.y+=p.fall+Math.cos(p.t*p.curveSpeed*4.4+p.phase2)*.16; // rises and dips slightly
+   p.rot+=p.vr+Math.sin(p.t*.004+p.phase)*.0016;p.flip+=p.flipSpeed;
+   if(p.y>H+40){p.y=-40;p.x=Math.random()*W} if(p.x<-50)p.x=W+40; if(p.x>W+50)p.x=-40;
+   const px=p.x-mouseX*34*p.depth, py=p.y-mouseY*22*p.depth; // 3D parallax
+   p.dandelion?seed(p,px,py):leaf(p,px,py)});
+  requestAnimationFrame(tick)})();
 }
-makeLayer('leaves-back',55,false);
-makeLayer('leaves-front',26,true);
+makeLayer('leaves-back',70,false);
+makeLayer('leaves-front',34,true);
 // skill toggles
 document.querySelectorAll('.toggle').forEach(btn=>btn.onclick=()=>{document.querySelectorAll('.toggle').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
 document.querySelectorAll('.skills').forEach(s=>s.style.display='none');document.getElementById(btn.dataset.target).style.display='grid'});
