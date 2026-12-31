@@ -104,3 +104,9 @@ main,section,footer,.marquee{position:relative;z-index:3}
 .marigold{background:url('../images/petal.jpg') center/cover;mix-blend-mode:multiply;border-radius:50%}
 .marigold.leafy{background:url('../images/leaf.jpg') center/cover}
 @media(max-width:900px){.banyan{opacity:.34;left:-260px}}
+/* Make real images unmissable */
+.banyan{z-index:2;left:-40px;height:108vh;opacity:1}
+.vines{z-index:68;background-size:auto 72px,auto 72px}
+.glow-orb{z-index:2;opacity:.9}
+.fig-deco{width:110px}.leaf-deco{width:96px}
+.marigold{width:26px!important;height:26px!important;opacity:.95}
