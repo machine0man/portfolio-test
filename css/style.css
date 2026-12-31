@@ -623,3 +623,5 @@ body,a,button{cursor:none}
 @keyframes heartbeat{0%,100%{box-shadow:0 0 0 0 rgba(251,191,36,.45)}35%{box-shadow:0 0 0 14px rgba(251,191,36,0)}55%{box-shadow:0 0 0 0 rgba(251,191,36,.35)}}
 #cursor-ring.happy{animation:heartbeat 2.2s ease-in-out infinite}
 @keyframes heartbeat{0%,100%{box-shadow:0 0 0 0 rgba(251,191,36,.28)}50%{box-shadow:0 0 0 18px rgba(251,191,36,0)}}
+#cursor-ring.happy{animation:heartbeat 1s ease-in-out infinite}
+@keyframes heartbeat{0%,100%{box-shadow:0 0 0 0 rgba(251,191,36,.30)}30%{box-shadow:0 0 0 16px rgba(251,191,36,0)}}
