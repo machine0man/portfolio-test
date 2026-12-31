@@ -87,3 +87,20 @@ main,section,footer,.marquee{position:relative;z-index:3}
 .card.reveal,.skill.reveal,.cert.reveal,.job.reveal,.stat.reveal{background:rgba(255,255,255,.62);-webkit-background-clip:initial;background-clip:initial;color:var(--ink);opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s ease}
 .card.reveal.show,.skill.reveal.show,.cert.reveal.show,.job.reveal.show,.stat.reveal.show{opacity:1;transform:none}
 @media(max-width:900px){.neem-tree{opacity:.35;left:-150px}.vines{border-width:9px}}
+/* Real images: banyan, vine, leaf, petal, glow, fig */
+.neem-tree{display:none}
+.banyan{position:fixed;left:-90px;bottom:0;height:102vh;z-index:1;pointer-events:none;mix-blend-mode:multiply;opacity:.96}
+.vines{border:none;background:
+ url('../images/vine.png') top center/auto 54px repeat-x,
+ url('../images/vine.png') bottom center/auto 54px repeat-x;
+ opacity:.95}
+.vines::before,.vines::after{content:"";position:absolute;top:0;bottom:0;width:54px;background:url('../images/vine.png') center/54px auto repeat-y;transform:rotate(0)}
+.vines::before{left:-18px;transform:rotate(90deg);transform-origin:top left}
+.vines::after{right:-18px}
+.glow-orb{position:fixed;width:340px;height:340px;z-index:0;pointer-events:none;mix-blend-mode:multiply;opacity:.75;animation:diyaGlow 4s ease-in-out infinite}
+.glow-orb.one{top:6vh;right:4vw}.glow-orb.two{bottom:4vh;left:22vw;width:240px;height:240px}
+.fig-deco{position:absolute;width:86px;right:-24px;top:-30px;z-index:5;mix-blend-mode:multiply;border-radius:50%}
+.leaf-deco{position:absolute;width:74px;left:-26px;top:36%;z-index:5;mix-blend-mode:multiply;transform:rotate(-18deg)}
+.marigold{background:url('../images/petal.jpg') center/cover;mix-blend-mode:multiply;border-radius:50%}
+.marigold.leafy{background:url('../images/leaf.jpg') center/cover}
+@media(max-width:900px){.banyan{opacity:.34;left:-260px}}
