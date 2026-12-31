@@ -571,3 +571,7 @@ body{background:radial-gradient(1000px 600px at 20% 0%,rgba(45,212,191,.12),tran
 
 body{background:linear-gradient(160deg,#1b2a44 0%,#162033 45%,#12262b 100%)}
 #bg-canvas{background:radial-gradient(900px 550px at 15% 0%,rgba(94,234,212,.14),transparent 60%),radial-gradient(800px 500px at 90% 20%,rgba(96,165,250,.12),transparent 60%),linear-gradient(160deg,#1b2a44,#162033 50%,#12262b)}
+/* Light theme fix */
+html.light-theme body{background:linear-gradient(160deg,#f4f8fb,#e8f2f1 55%,#eef4ff);color:#0f172a}
+html.light-theme #bg-canvas{background:radial-gradient(900px 550px at 15% 0%,rgba(13,148,136,.14),transparent 60%),linear-gradient(160deg,#f4f8fb,#e8f2f1 55%,#eef4ff)}
+html.light-theme{--accent:#0d9488;--text-main:#0f172a;--text-dim:#475569}
