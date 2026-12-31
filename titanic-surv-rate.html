@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Titanic Data Analysis</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/project.css">
+</head>
+
+<body>
+
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- ===== HEADER ===== -->
+    <header class="header">
+
+        <div class="mobile-header" id="mobileHeader"> HARJOT SINGH </div>
+
+        <button id="menu-toggle" class="menu-toggle">☰</button>
+
+        <nav class="navbar" id="nav-menu">
+            <a href="index.html#about-skills-wrapper">About</a>
+            <a href="index.html#projects">Projects</a>
+            <a href="index.html#connect">Connect</a>
+            <button id="theme-toggle" class="theme-toggle">☾</button>
+        </nav>
+    </header>
+
+
+    <div class="container">
+
+        <!-- ================= HERO ================= -->
+        <section class="project-hero">
+            <img src="images/titanic-ss/titanic.png" alt="Titanic Analysis">
+
+            <div class="hero-overlay">
+                <h1>Titanic Data Analysis</h1>
+                <div class="tech-stack">
+                    <span class="sql">SQL</span>
+                    <span class="python">Python</span>
+                    <span class="powerbi">Power BI</span>
+                    <span class="data">Data Exploration</span>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ================= DATASET ================= -->
+        <section class="dataset-section">
+            <h2 class="section-title">Dataset Overview</h2>
+
+            <div class="dataset-intro">
+                <p>
+                    This project explores passenger data from the <strong>Titanic disaster</strong> to understand
+                    what factors influenced survival.
+                </p>
+
+                <p>
+                    The dataset includes information about each passenger such as their age, gender, ticket class,
+                    fare, and whether they survived or not.
+                </p>
+            </div>
+
+            <div class="dataset-meta">
+                <div class="dataset-links">
+                    <div class="link-item">
+                        <a href="https://www.kaggle.com/datasets/heptapod/titanic" target="_blank"
+                            class="link-with-icon">
+                            <img src="images/skill-icons/kaggle.png" alt="Kaggle" class="link-icon">
+                            <span class="link-text">Kaggle Dataset</span>
+                        </a>
+                    </div>
+                    <div class="link-item">
+                        <a href="https://github.com/machine0man/titanic-surv-analysis" target="_blank"
+                            class="link-with-icon">
+                            <img src="images/skill-icons/github.png" alt="GitHub" class="link-icon">
+                            <span class="link-text">View Code</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dataset-features">
+                <h3>Dataset Features</h3>
+
+                <div class="features-grid">
+
+                    <div class="feature-item">
+                        <div class="feature-name">PassengerId</div>
+                        <div class="feature-desc">Unique identifier for each passenger</div>
+                    </div>
+
+                    <div class="feature-item">
+                        <div class="feature-name">Survived</div>
+                        <div class="feature-desc">Survival status (1 = survived, 0 = did not survive)</div>
+                    </div>
+
+                    <div class="feature-item">
+                        <div class="feature-name">Pclass</div>
+                        <div class="feature-desc">Passenger class (1 = First, 2 = Second, 3 = Third)</div>
+                    </div>
+
+                    <div class="feature-item">
+                        <div class="feature-name">Sex</div>
+                        <div class="feature-desc">Encoded gender (0 = Female, 1 = Male)</div>
+                    </div>
+
+                    <div class="feature-item">
+                        <div class="feature-name">Age</div>
+                        <div class="feature-desc">Age of passenger in years</div>
+                    </div>
+
+                    <div class="feature-item">
+                        <div class="feature-name">SibSp</div>
+                        <div class="feature-desc">Number of siblings/spouses aboard</div>
+                    </div>
+
+                    <div class="feature-item">
+                        <div class="feature-name">Parch</div>
+                        <div class="feature-desc">Number of parents/children aboard</div>
+                    </div>
+
+                    <div class="feature-item">
+                        <div class="feature-name">Fare</div>
+                        <div class="feature-desc">Ticket fare paid by passenger</div>
+                    </div>
+
+                    <div class="feature-item">
+                        <div class="feature-name">Embarked</div>
+                        <div class="feature-desc">Encoded boarding port (C, Q, S → numeric in preprocessing)</div>
+                    </div>
+
+                </div>
+            </div>
+
+
+        </section>
+
+        <!-- ================= PROJECT GOAL ================= -->
+        <section class="goal-section">
+            <h2 class="section-title">Project Goal</h2>
+            <div class="goal-content">
+                <p>
+                    Discover patterns in survival based on class, gender, age, and other factors,
+                    and understand who was more likely to survive.
+                </p>
+            </div>
+        </section>
+
+        <!-- ================= SETUP ================= -->
+        <section>
+            <h2 class="section-title">Setup</h2>
+
+            <div class="python-code">
+                <pre><code>import pandas as pd
+import sqlite3
+
+df = pd.read_csv("titanic.csv")
+
+conn = sqlite3.connect("titanic.db")
+df.to_sql("titanic", conn, if_exists="replace", index=False)</code></pre>
+            </div>
+        </section>
+
+        <!-- ================= ANALYSIS ================= -->
+        <section id="queries">
+            <h2 class="section-title">SQL Analysis</h2>
+
+            <!-- 1 -->
+            <div class="query">
+                <h3 class="query-title">1. Passenger count by gender</h3>
+                <div class="query-row">
+                    <div class="sql-code">
+                        <pre><code>SELECT Sex, COUNT(*) 
+FROM titanic 
+GROUP BY Sex;</code></pre>
+                    </div>
+                    <div class="query-img">
+                        <img src="images/titanic-ss/q1.png">
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2 -->
+            <div class="query">
+                <h3 class="query-title">2. Overall survival rate</h3>
+                <div class="query-row">
+                    <div class="sql-code">
+                        <pre><code>SELECT ROUND(AVG(Survived)*100,2) 
+FROM titanic;</code></pre>
+                    </div>
+                    <div class="query-img">
+                        <img src="images/titanic-ss/q3.png">
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3 -->
+            <div class="query">
+                <h3 class="query-title">3. Survival by gender</h3>
+                <div class="query-row">
+                    <div class="sql-code">
+                        <pre><code>SELECT Sex,
+       COUNT(*) AS total,
+       SUM(Survived) AS survived,
+       ROUND(AVG(Survived)*100,2) AS survival_rate
+FROM titanic
+GROUP BY Sex;</code></pre>
+                    </div>
+                    <div class="query-img">
+                        <img src="images/titanic-ss/q4.png">
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4 -->
+            <div class="query">
+                <h3 class="query-title">4. Survival by class</h3>
+                <div class="query-row">
+                    <div class="sql-code">
+                        <pre><code>SELECT Pclass,
+       COUNT(*) AS total,
+       SUM(Survived) AS survived,
+       ROUND(AVG(Survived)*100,2) AS survival_rate
+FROM titanic
+GROUP BY Pclass;</code></pre>
+                    </div>
+                    <div class="query-img">
+                        <img src="images/titanic-ss/q5.png">
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5 -->
+            <div class="query">
+                <h3 class="query-title">5. Average fare per class</h3>
+                <div class="query-row">
+                    <div class="sql-code">
+                        <pre><code>SELECT Pclass,
+       ROUND(AVG(Fare),2) AS avg_fare
+FROM titanic
+GROUP BY Pclass;</code></pre>
+                    </div>
+                    <div class="query-img">
+                        <img src="images/titanic-ss/q6.png">
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6 -->
+            <div class="query">
+                <h3 class="query-title">6. Average age (survived vs not)</h3>
+                <div class="query-row">
+                    <div class="sql-code">
+                        <pre><code>SELECT Survived,
+       ROUND(AVG(Age),2) AS avg_age
+FROM titanic
+GROUP BY Survived;</code></pre>
+                    </div>
+                    <div class="query-img">
+                        <img src="images/titanic-ss/q7.png">
+                    </div>
+                </div>
+            </div>
+
+            <!-- 7 -->
+            <div class="query">
+                <h3 class="query-title">7. Survival by gender & class</h3>
+                <div class="query-row">
+                    <div class="sql-code">
+                        <pre><code>SELECT Pclass,
+       Sex,
+       COUNT(*) AS total,
+       SUM(Survived) AS survived,
+       ROUND(AVG(Survived)*100,2) AS survival_rate
+FROM titanic
+GROUP BY Pclass, Sex;</code></pre>
+                    </div>
+                    <div class="query-img">
+                        <img src="images/titanic-ss/q8.png">
+                    </div>
+                </div>
+            </div>
+
+            <!-- 8 -->
+            <div class="query">
+                <h3 class="query-title">8. Above average fare survivors</h3>
+                <div class="query-row">
+                    <div class="sql-code">
+                        <pre><code>SELECT *
+FROM titanic
+WHERE Fare > (SELECT AVG(Fare) FROM titanic)
+AND Survived = 1;</code></pre>
+                    </div>
+                    <div class="query-img">
+                        <img src="images/titanic-ss/q9.png">
+                    </div>
+                </div>
+            </div>
+
+            <!-- 9 -->
+            <div class="query">
+                <h3 class="query-title">9. Top 5 highest fares</h3>
+                <div class="query-row">
+                    <div class="sql-code">
+                        <pre><code>SELECT *
+FROM titanic
+ORDER BY Fare DESC
+LIMIT 5;</code></pre>
+                    </div>
+                    <div class="query-img">
+                        <img src="images/titanic-ss/q10.png">
+                    </div>
+                </div>
+            </div>
+
+            <!-- 10 -->
+            <div class="query">
+                <h3 class="query-title">10. Survival by fare range</h3>
+                <div class="query-row">
+                    <div class="sql-code">
+                        <pre><code>SELECT 
+CASE
+    WHEN Fare < 10 THEN '0-10'
+    WHEN Fare < 50 THEN '10-50'
+    WHEN Fare < 100 THEN '50-100'
+    ELSE '100+'
+END AS fare_range,
+COUNT(*) AS total,
+SUM(Survived) AS survived,
+ROUND(AVG(Survived)*100,2) AS survival_rate
+FROM titanic
+GROUP BY fare_range;</code></pre>
+                    </div>
+                    <div class="query-img">
+                        <img src="images/titanic-ss/q13.png">
+                    </div>
+                </div>
+            </div>
+
+            <!-- 11 -->
+            <div class="query">
+                <h3 class="query-title">11. Family size effect</h3>
+                <div class="query-row">
+                    <div class="sql-code">
+                        <pre><code>SELECT (SibSp + Parch) AS family_size,
+       COUNT(*) AS total,
+       SUM(Survived) AS survived,
+       ROUND(AVG(Survived)*100,2) AS survival_rate
+FROM titanic
+GROUP BY family_size;</code></pre>
+                    </div>
+                    <div class="query-img">
+                        <img src="images/titanic-ss/q14.png">
+                    </div>
+                </div>
+            </div>
+
+            <!-- 12 -->
+            <div class="query">
+                <h3 class="query-title">12. Alone vs Family</h3>
+                <div class="query-row">
+                    <div class="sql-code">
+                        <pre><code>SELECT 
+CASE 
+    WHEN (SibSp + Parch) = 0 THEN 'Alone'
+    ELSE 'Family'
+END AS travel_type,
+COUNT(*) AS total,
+SUM(Survived) AS survived,
+ROUND(AVG(Survived)*100,2) AS survival_rate
+FROM titanic
+GROUP BY travel_type;</code></pre>
+                    </div>
+                    <div class="query-img">
+                        <img src="images/titanic-ss/q15.png">
+                    </div>
+                </div>
+            </div>
+
+            <!-- 13 -->
+            <div class="query">
+                <h3 class="query-title">13. Family size buckets</h3>
+                <div class="query-row">
+                    <div class="sql-code">
+                        <pre><code>SELECT 
+CASE
+    WHEN (SibSp + Parch) = 0 THEN 'Alone'
+    WHEN (SibSp + Parch) <= 3 THEN 'Small'
+    ELSE 'Large'
+END AS family_bucket,
+COUNT(*) AS total,
+SUM(Survived) AS survived,
+ROUND(AVG(Survived)*100,2) AS survival_rate
+FROM titanic
+GROUP BY family_bucket;</code></pre>
+                    </div>
+                    <div class="query-img">
+                        <img src="images/titanic-ss/q17.png">
+                    </div>
+                </div>
+            </div>
+
+            <!-- 14 -->
+            <div class="query">
+                <h3 class="query-title">14. Survival by embarkation</h3>
+                <div class="query-row">
+                    <div class="sql-code">
+                        <pre><code>SELECT Embarked,
+       COUNT(*) AS total,
+       SUM(Survived) AS survived,
+       ROUND(AVG(Survived)*100,2) AS survival_rate
+FROM titanic
+GROUP BY Embarked;</code></pre>
+                    </div>
+                    <div class="query-img">
+                        <img src="images/titanic-ss/q18.png">
+                    </div>
+                </div>
+            </div>
+
+            <!-- 15 -->
+            <div class="query">
+                <h3 class="query-title">15. High fare survivors by class average</h3>
+                <div class="query-row">
+                    <div class="sql-code">
+                        <pre><code>SELECT *
+FROM titanic
+WHERE Survived = 1
+AND Fare > (
+    SELECT AVG(Fare)
+    FROM titanic t2
+    WHERE t2.Pclass = titanic.Pclass
+)
+LIMIT 10;</code></pre>
+                    </div>
+                    <div class="query-img">
+                        <img src="images/titanic-ss/q18.png">
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ================= DASHBOARD ================= -->
+        <section>
+            <h2 class="section-title">Dashboard Summary</h2>
+
+            <img src="images/titanic-ss/dashboard.png" class="full-img">
+
+            <p class="muted">
+                Summary view of survival patterns across gender, class, and fare distribution.
+            </p>
+        </section>
+
+        <!-- ================= INSIGHTS ================= -->
+        <section>
+            <h2 class="section-title">Key Insights</h2>
+
+            <div class="card">
+                <ul class="clean-list">
+                    <li>Women and children had significantly higher survival rates</li>
+                    <li>First-class passengers were prioritized during evacuation</li>
+                    <li>Higher fare strongly correlates with survival</li>
+                    <li>Solo travelers had lower survival probability</li>
+                    <li>Embarkation location influenced survival rates</li>
+                </ul>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- ================= FOOTER ================= -->
+    <footer>
+        <p id="connect" class="connect">Let's connect</p>
+
+        <p class="connect-subtext">
+            Open to opportunities • Data Analyst / AI / Developer
+        </p>
+
+        <div class="social-links">
+            <a href="mailto:harjotmadhopuri@gmail.com" class="email">
+                📧 Email
+            </a>
+
+            <a href="https://github.com/machine0man" target="_blank">
+                <img src="images/skill-icons/github.png"> GitHub
+            </a>
+
+            <a href="https://www.linkedin.com/in/machine0man" target="_blank">
+                <img src="images/skill-icons/linkedin.png"> LinkedIn
+            </a>
+
+            <a href="https://www.instagram.com/" target="_blank">
+                <img src="images/skill-icons/instagram.png"> Instagram
+            </a>
+        </div>
+
+        <p class="copyright">
+            © 2026 Harjot Singh • Built with passion
+        </p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const themeToggle = document.getElementById('theme-toggle');
+            const rootElement = document.documentElement;
+
+            // Load saved theme
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'light') {
+                rootElement.classList.add('light-theme');
+                themeToggle.textContent = '☀';
+            } else {
+                themeToggle.textContent = '☾';
+            }
+
+            // Toggle theme
+            themeToggle.addEventListener('click', function () {
+                const isLight = rootElement.classList.contains('light-theme');
+                if (isLight) {
+                    rootElement.classList.remove('light-theme');
+                    localStorage.setItem('theme', 'dark');
+                    themeToggle.textContent = '☾';
+                } else {
+                    rootElement.classList.add('light-theme');
+                    localStorage.setItem('theme', 'light');
+                    themeToggle.textContent = '☀';
+                }
+            });
+        });
+    </script>
+    <script>
+        const menuToggle = document.getElementById("menu-toggle");
+        const navbar = document.getElementById("nav-menu");
+
+        menuToggle.addEventListener("click", () => {
+            navbar.classList.toggle("active");
+        });
+    </script>
+</body>
+
+</html>

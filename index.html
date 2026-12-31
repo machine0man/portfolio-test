@@ -1,58 +1,516 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Harjot Singh | Data Analyst & Unity/XR Developer</title><link rel="stylesheet" href="css/style.css"></head>
-<body><canvas id="bg"></canvas>
-<nav><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#connect">Connect</a></nav>
-<main>
-<section class="hero" id="about"><div>
-<p class="eyebrow">Etobicoke, Ontario · Open to work</p>
-<h1>Harjot<br><span>Singh</span></h1>
-<p class="lead"><b id="role">Data Analyst</b><br>I turn <b>data</b> and <b>immersive technology</b> into clear decisions — SQL, Python and dashboards on one side, Unity and Meta Quest VR on the other.</p>
-<div class="btns"><a class="btn primary" href="#projects">View Projects</a><a class="btn" href="https://github.com/machine0man" target="_blank">GitHub</a><a class="btn" href="https://www.linkedin.com/in/machine0man" target="_blank">LinkedIn</a><a class="btn" href="mailto:harjotmadhopuri@gmail.com">Contact</a></div>
-</div><div class="photo"><img src="https://raw.githubusercontent.com/machine0man/portfolio-da/main/images/imgimg.png" alt="Harjot Singh"><div class="badge"><b>Top 10</b><br>global racing game<br>on the App Store</div></div></section>
+<!DOCTYPE html>
+<html lang="en">
 
-<div class="stats reveal">
-<div class="stat"><b>4+</b><span>years software development</span></div>
-<div class="stat"><b>90%</b><span>bugs resolved</span></div>
-<div class="stat"><b>-40%</b><span>game loading time</span></div>
-<div class="stat"><b>3</b><span>certifications · Google DA, SQL, Python</span></div></div>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Harjot Singh | Data Analyst</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
 
-<section id="skills" class="reveal"><h2>Skills</h2><p class="sub">Data, AI/ML, and technical — switch categories.</p>
-<div class="toggles"><button class="toggle active" data-target="data-skills">Data Analytics</button><button class="toggle" data-target="ml-skills">AI / ML</button><button class="toggle" data-target="tech-skills">Technical / XR</button></div>
-<div class="skills" id="data-skills">
-<div class="skill"><img src="https://raw.githubusercontent.com/machine0man/portfolio-da/main/images/skill-icons/sql.png"><span>SQL Advanced</span></div><div class="skill"><img src="https://raw.githubusercontent.com/machine0man/portfolio-da/main/images/skill-icons/python.png"><span>Python</span></div><div class="skill"><img src="https://raw.githubusercontent.com/machine0man/portfolio-da/main/images/skill-icons/Pandas.png"><span>Pandas</span></div><div class="skill"><img src="https://raw.githubusercontent.com/machine0man/portfolio-da/main/images/skill-icons/NumPy.png"><span>NumPy</span></div><div class="skill"><img src="https://raw.githubusercontent.com/machine0man/portfolio-da/main/images/skill-icons/excel.png"><span>Excel</span></div><div class="skill"><img src="https://raw.githubusercontent.com/machine0man/portfolio-da/main/images/skill-icons/tableau.png"><span>Tableau</span></div><div class="skill"><img src="https://raw.githubusercontent.com/machine0man/portfolio-da/main/images/skill-icons/powerbi.png"><span>Power BI</span></div><div class="skill"><img src="https://raw.githubusercontent.com/machine0man/portfolio-da/main/images/skill-icons/azure-databricks.png"><span>Databricks</span></div><div class="skill"><img src="https://raw.githubusercontent.com/machine0man/portfolio-da/main/images/skill-icons/Azure.png"><span>Azure</span></div><div class="skill"><img src="https://raw.githubusercontent.com/machine0man/portfolio-da/main/images/skill-icons/AWS.png"><span>AWS</span></div></div>
-<div class="skills" id="ml-skills" style="display:none">
-<div class="skill"><img src="https://raw.githubusercontent.com/machine0man/portfolio-da/main/images/skill-icons/scikit-learn.png"><span>Scikit-learn</span></div><div class="skill"><img src="https://raw.githubusercontent.com/machine0man/portfolio-da/main/images/skill-icons/TensorFlow.png"><span>TensorFlow</span></div><div class="skill"><img src="https://raw.githubusercontent.com/machine0man/portfolio-da/main/images/skill-icons/PyTorch.png"><span>PyTorch</span></div><div class="skill"><img src="https://raw.githubusercontent.com/machine0man/portfolio-da/main/images/skill-icons/huggingface.png"><span>Hugging Face</span></div><div class="skill"><img src="https://raw.githubusercontent.com/machine0man/portfolio-da/main/images/skill-icons/FastAPI.png"><span>FastAPI</span></div><div class="skill"><img src="https://raw.githubusercontent.com/machine0man/portfolio-da/main/images/skill-icons/Jupyter.png"><span>Jupyter</span></div><div class="skill"><img src="https://raw.githubusercontent.com/machine0man/portfolio-da/main/images/skill-icons/Kaggle.png"><span>Kaggle</span></div></div>
-<div class="skills" id="tech-skills" style="display:none">
-<div class="skill"><img src="https://raw.githubusercontent.com/machine0man/portfolio-da/main/images/skill-icons/Unity.png"><span>Unity 3D / XR</span></div><div class="skill"><img src="https://raw.githubusercontent.com/machine0man/portfolio-da/main/images/skill-icons/csharp.png"><span>C#</span></div><div class="skill"><img src="https://raw.githubusercontent.com/machine0man/portfolio-da/main/images/skill-icons/cpp.png"><span>C++</span></div><div class="skill"><img src="https://raw.githubusercontent.com/machine0man/portfolio-da/main/images/skill-icons/Linux.png"><span>Linux</span></div><div class="skill"><img src="https://raw.githubusercontent.com/machine0man/portfolio-da/main/images/skill-icons/github.png"><span>Git / GitHub</span></div><div class="skill"><img src="https://raw.githubusercontent.com/machine0man/portfolio-da/main/images/skill-icons/photoshop.png"><span>Photoshop</span></div></div>
-</section>
+<canvas id="bg-canvas"></canvas>
 
-<section id="projects" class="reveal"><h2>Data Analytics Projects</h2><p class="sub">Real datasets, real questions, clear answers.</p><div class="grid">
-<a class="card" href="https://macjot.com/titanic-surv-rate.html" target="_blank"><img src="https://raw.githubusercontent.com/machine0man/portfolio-da/main/images/titanic-ss/titanic.png"><div class="body"><h3>Titanic Dataset Analysis</h3><p>SQL analysis of passenger survival by gender, class, and fare — with dashboards and statistical reasoning.</p><div class="tags"><span class="tag">SQL</span><span class="tag">EDA</span><span class="tag">Visualization</span></div></div></a>
-<div class="card"><img src="https://raw.githubusercontent.com/machine0man/portfolio-da/main/images/titanic-ss/dashboard.png"><div class="body"><h3>Sales Analysis Dashboard</h3><p>SQL queries and dashboard views to visualize business KPIs, trends, and decision-ready insights.</p><div class="tags"><span class="tag">SQL</span><span class="tag">Power BI</span><span class="tag">Tableau</span></div></div></div>
-<div class="card"><img src="https://raw.githubusercontent.com/machine0man/portfolio-da/main/images/technical/proj5.png"><div class="body"><h3>Crypto Market Analysis</h3><p>Python analysis of cryptocurrency trends, volume patterns, and market movement.</p><div class="tags"><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">Charts</span></div></div></div>
-</div></section>
+<body>
 
-<section class="reveal"><h2>Game & XR Projects</h2><p class="sub">Unity, VR, and systems built to ship.</p><div class="grid">
-<div class="card"><img src="https://raw.githubusercontent.com/machine0man/portfolio-da/main/images/technical/cpdsg.png"><div class="body"><h3>Car Parking — Driving School</h3><p>Top 10 racing game globally on the App Store. Open-world physics, customizable cars, traffic and economy systems.</p><div class="tags"><span class="tag">Unity</span><span class="tag">C#</span><span class="tag">Top 10</span></div></div></div>
-<a class="card" href="https://github.com/machine0man/ICollideYou" target="_blank"><img src="https://raw.githubusercontent.com/machine0man/portfolio-da/main/images/technical/proj1.png"><div class="body"><h3>ICU (I Collide U)</h3><p>Physics-driven Unity game built around collision, timing, and feel.</p><div class="tags"><span class="tag">Unity</span><span class="tag">Physics</span></div></div></a>
-<div class="card"><img src="https://raw.githubusercontent.com/machine0man/portfolio-da/main/images/technical/proj2.png"><div class="body"><h3>Toitsu [RazeRun]</h3><p>Fast, focused runner with tight controls and progression systems.</p><div class="tags"><span class="tag">Unity</span><span class="tag">Game Design</span></div></div></div>
-<div class="card"><img src="https://raw.githubusercontent.com/machine0man/portfolio-da/main/images/technical/proj3.png"><div class="body"><h3>Slingo</h3><p>Arcade mechanics, UI systems, and polished game feel.</p><div class="tags"><span class="tag">Unity</span><span class="tag">UI</span></div></div></div>
-<div class="card"><img src="https://raw.githubusercontent.com/machine0man/portfolio-da/main/images/technical/proj4.png"><div class="body"><h3>Burning War</h3><p>Action gameplay systems and structured game data at scale.</p><div class="tags"><span class="tag">Unity</span><span class="tag">Systems</span></div></div></div>
-<a class="card" href="https://github.com/machine0man/its-crazy" target="_blank"><img src="https://raw.githubusercontent.com/machine0man/portfolio-da/main/images/technical/proj5.png"><div class="body"><h3>Custom C++ Engine</h3><p>C++20 OpenGL renderer, math library, logging and event systems.</p><div class="tags"><span class="tag">C++20</span><span class="tag">OpenGL</span></div></div></a>
-</div></section>
 
-<section id="experience" class="reveal"><h2>Experience</h2><p class="sub">Where the numbers come from.</p><div class="timeline">
-<div class="job"><h3>Software / Unity Programmer — PlatypusBox</h3><p class="when">Jan 2023 – Oct 2023</p><p>Meta Quest 360/180 VR video player with UDP data communication. MVC.NET website deployed on Azure. Performance analysis and optimization.</p></div>
-<div class="job"><h3>Unity Programmer — Appsoleut Games</h3><p class="when">Apr 2021 – Oct 2022</p><p>Top 10 global racing game. Resolved 90% of bugs, built 60–70% of UI, cut loading times by 40%, implemented economy systems with 1,000s of structured entries.</p></div>
-</div></section>
 
-<section class="reveal"><h2>Certifications</h2><p class="sub">Click to verify.</p><div class="certs">
-<a class="cert" href="https://www.coursera.org/account/accomplishments/specialization/5VFXLB8RD793" target="_blank"><b>Google Data Analytics Specialization</b><span>Coursera · 2026</span></a>
-<a class="cert" href="https://www.hackerrank.com/certificates/1523f6f4185d" target="_blank"><b>SQL (Advanced)</b><span>HackerRank · 2026</span></a>
-<a class="cert" href="https://www.hackerrank.com/certificates/9d0db20a9591" target="_blank"><b>Python Certificate</b><span>HackerRank · 2020</span></a>
-</div></section>
+    <!-- ===== Header ===== -->
+    <header class="header">
 
-<section id="connect" class="reveal"><div class="connect"><h2>Let’s connect</h2><p class="sub">Data roles, XR projects, or building something real.</p>
-<div class="btns" style="justify-content:center"><a class="btn primary" href="mailto:harjotmadhopuri@gmail.com">harjotmadhopuri@gmail.com</a><a class="btn" href="https://github.com/machine0man" target="_blank">GitHub</a><a class="btn" href="https://www.linkedin.com/in/machine0man" target="_blank">LinkedIn</a><a class="btn" href="https://www.instagram.com/myharjot" target="_blank">Instagram</a></div></div></section>
-</main><footer>Harjot Singh · Etobicoke, Ontario · Built with HTML, CSS & JavaScript</footer>
-<script src="js/main.js"></script></body></html>
+        <div class="mobile-header" id="mobileHeader"> HARJOT SINGH </div>
+
+        <button id="menu-toggle" class="menu-toggle">☰</button>
+
+        <nav class="navbar" id="nav-menu">
+            <a href="#about-skills-wrapper">About</a>
+            <a href="#projects">Projects</a>
+            <a href="#connect">Connect</a>
+            <button id="theme-toggle" class="theme-toggle">☾</button>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- ===================== -->
+        <!-- ABOUT + SKILLS WRAP -->
+        <!-- ===================== -->
+        <section class="about-skills-wrapper" id="about-skills-wrapper">
+
+            <div class="container">
+
+                <div class="about-layout">
+
+                    <!-- ===================== -->
+                    <!-- ABOUT (LEFT) -->
+                    <!-- ===================== -->
+                    <div class="about-left">
+
+                        <h2 class="section-title">About</h2>
+
+                        <div class="profile-image">
+                            <img src="images/imgimg.png" alt="Harjot Singh">
+                        </div>
+
+                        <div class="bio">
+                            <h1>Harjot Singh</h1>
+
+                            <p>
+                                I'm a passionate <span class="accent-text">Data Analyst</span> with strong experience in
+                                <span class="accent-text">SQL</span>, <span class="accent-text">Python</span>, and <span
+                                    class="accent-text">data visualization</span>.
+
+                                I enjoy working with data to find patterns, solve problems, and support better
+                                decision-making.
+
+                                I also have exposure to <span class="accent-text">machine learning</span> and growing
+                                interest in <span class="accent-text">Data Science</span>.
+
+                                Alongside analytics, I have a background in <span class="accent-text">software
+                                    development</span> and <span class="accent-text">game development</span>, which
+                                helps me think in a more structured and creative way.
+
+                                Outside of work, I enjoy <span class="accent-text">competitive gaming</span>, and
+                                exploring <span class="accent-text">psychology</span> and <span
+                                    class="accent-text">philosophy</span>.
+
+                                I'm always learning and improving, and I like building things that actually work in the
+                                real world.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <!-- ===================== -->
+                    <!-- SKILLS (RIGHT) -->
+                    <!-- ===================== -->
+                    <div class="about-right">
+
+                        <div class="skills-section">
+
+                            <h2 class="section-title">Skills</h2>
+
+                            <!-- TOGGLE BUTTONS -->
+                            <div class="toggle-buttons">
+
+                                <button class="toggle-btn active category-data" onclick="showSkills('data')">
+                                    Data Analytics
+                                </button>
+
+                                <button class="toggle-btn category-ml" onclick="showSkills('ml')">
+                                    AI / ML
+                                </button>
+
+                                <button class="toggle-btn category-tech" onclick="showSkills('tech')">
+                                    Technical
+                                </button>
+
+                            </div>
+
+                            <!-- ===================== -->
+                            <!-- DATA ANALYTICS -->
+                            <!-- ===================== -->
+                            <div id="data-skills" class="skills-grid">
+
+                                <div class="skill-card"><img src="images/skill-icons/sql.png"><span>SQL</span></div>
+                                <div class="skill-card"><img src="images/skill-icons/python.png"><span>Python</span>
+                                </div>
+                                <div class="skill-card"><img src="images/skill-icons/Pandas.png"><span>Pandas</span>
+                                </div>
+                                <div class="skill-card"><img src="images/skill-icons/NumPy.png"><span>NumPy</span></div>
+                                <div class="skill-card"><img src="images/skill-icons/excel.png"><span>Excel</span></div>
+                                <div class="skill-card"><img src="images/skill-icons/tableau.png"><span>Tableau</span>
+                                </div>
+                                <div class="skill-card"><img src="images/skill-icons/powerbi.png"><span>Power BI</span>
+                                </div>
+                                <div class="skill-card"><img
+                                        src="images/skill-icons/azure-databricks.png"><span>Databricks</span></div>
+                                <div class="skill-card"><img src="images/skill-icons/Azure.png"><span>Azure</span></div>
+                                <div class="skill-card"><img src="images/skill-icons/AWS.png"><span>AWS</span></div>
+
+                            </div>
+
+                            <!-- ===================== -->
+                            <!-- AI / ML -->
+                            <!-- ===================== -->
+                            <div id="ml-skills" class="skills-grid" style="display:none;">
+
+                                <div class="skill-card"><img src="images/skill-icons/python.png"><span>Python</span>
+                                </div>
+                                <div class="skill-card"><img src="images/skill-icons/Pandas.png"><span>Pandas</span>
+                                </div>
+                                <div class="skill-card"><img src="images/skill-icons/NumPy.png"><span>NumPy</span></div>
+                                <div class="skill-card"><img
+                                        src="images/skill-icons/scikit-learn.png"><span>Scikit-learn</span></div>
+                                <div class="skill-card"><img
+                                        src="images/skill-icons/TensorFlow.png"><span>TensorFlow</span></div>
+                                <div class="skill-card"><img src="images/skill-icons/PyTorch.png"><span>PyTorch</span>
+                                </div>
+                                <div class="skill-card"><img src="images/skill-icons/huggingface.png"><span>Hugging
+                                        Face</span></div>
+                                <div class="skill-card"><img src="images/skill-icons/FastAPI.png"><span>FastAPI</span>
+                                </div>
+
+                            </div>
+
+                            <!-- ===================== -->
+                            <!-- TECHNICAL -->
+                            <!-- ===================== -->
+                            <div id="tech-skills" class="skills-grid" style="display:none;">
+
+                                <div class="skill-card"><img src="images/skill-icons/Unity.png"><span>Unity 3D</span>
+                                </div>
+                                <div class="skill-card"><img src="images/skill-icons/csharp.png"><span>C#</span></div>
+                                <div class="skill-card"><img src="images/skill-icons/python.png"><span>Python</span>
+                                </div>
+                                <div class="skill-card"><img src="images/skill-icons/cpp.png"><span>C++</span></div>
+                                <div class="skill-card"><img src="images/skill-icons/Linux.png"><span>Linux</span></div>
+                                <div class="skill-card"><img src="images/skill-icons/github.png"><span>Git /
+                                        GitHub</span></div>
+                                <div class="skill-card"><img
+                                        src="images/skill-icons/photoshop.png"><span>Photoshop</span></div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ===== Projects Section ===== -->
+        <section id="projects" class="projects-section">
+            <div class="container">
+
+                <h2 class="section-title">Data Analytics Projects</h2>
+
+                <div class="projects-grid">
+
+                    <!-- ===================== -->
+                    <!-- DATA ANALYTICS PROJECTS -->
+                    <!-- ===================== -->
+
+                    <a href="titanic-surv-rate.html" target="_blank" class="project-card">
+                        <img src="images/titanic-ss/titanic.png" alt="Titanic Analysis Project">
+                        <h3>Titanic Dataset Analysis</h3>
+                        <p>
+                            Performed SQL analysis on passenger survival data and explored patterns
+                            based on gender, class, and fare.
+                        </p>
+                    </a>
+
+                    <a href="sales_dashboard.html" target="_blank" class="project-card">
+                        <img src="images/sales_dashboard.png" alt="Sales Dashboard">
+                        <h3>Sales Analysis Dashboard</h3>
+                        <p>
+                            Built SQL queries and Tableau dashboards to visualize business KPIs and trends.
+                        </p>
+                    </a>
+
+                    <a href="crypto_market.html" target="_blank" class="project-card">
+                        <img src="images/crypto_market.png" alt="Crypto Analysis">
+                        <h3>Crypto Market Analysis</h3>
+                        <p>
+                            Python-based analysis of cryptocurrency trends and transaction volume patterns.
+                        </p>
+                    </a>
+
+                </div>
+
+                <!-- ===================== -->
+                <!-- TECHNICAL PROJECTS -->
+                <!-- ===================== -->
+
+                <h3 class="section-title" style="margin-top:40px;">
+                    Technical Projects
+                </h3>
+
+                <div class="projects-grid">
+
+                    <a href="https://apps.apple.com/in/app/car-parking-driving-school/id1193550697" target="_blank"
+                        class="project-card">
+                        <img src="images/technical/cpdsg.png" alt="ICU Game">
+                        <h3>Car Parking - Driving School</h3>
+                        <p>
+                            Hyper-casual Unity game based on color-matching collision mechanics and timing survival
+                            gameplay.
+                        </p>
+                    </a>
+
+                    <a href="https://github.com/machine0man/ICollideYou" target="_blank" class="project-card">
+                        <img src="images/technical/proj1.png" alt="ICU Game">
+                        <h3>ICU (I Collide U)</h3>
+                        <p>
+                            Hyper-casual Unity game based on color-matching collision mechanics and timing survival
+                            gameplay.
+                        </p>
+                    </a>
+
+                    <a href="https://github.com/machine0man" target="_blank" class="project-card">
+                        <img src="images/technical/proj2.png" alt="RazeRun">
+                        <h3>Toitsu [RazeRun]</h3>
+                        <p>
+                            AR-style fitness game inspired by Pokémon GO, built for Microsoft Imagine Cup 2018.
+                        </p>
+                    </a>
+
+                    <a href="shttps://github.com/machine0man" target="_blank" class="project-card">
+                        <img src="images/technical/proj3.png" alt="Slingo">
+                        <h3>Slingo</h3>
+                        <p>
+                            Physics-based destruction puzzle game using slingshot mechanics and bomb interactions.
+                        </p>
+                    </a>
+
+                    <a href="https://github.com/machine0man" target="_blank" class="project-card">
+                        <img src="images/technical/proj4.png" alt="Burning War">
+                        <h3>Burning War</h3>
+                        <p>
+                            Multiplayer strategy game where I implemented alliance and gameplay systems.
+                        </p>
+                    </a>
+
+                    <a href="https://github.com/machine0man" target="_blank" class="project-card">
+                        <img src="images/technical/proj5.png" alt="Moove">
+                        <h3>Moove</h3>
+                        <p>
+                            2048-style logic puzzle game built with full gameplay and system design.
+                        </p>
+                    </a>
+
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p id="connect" class="connect">Let’s connect</p>
+
+        <p class="connect-subtext">
+            Open to opportunities • Data Analyst / AI / Developer
+        </p>
+
+        <div class="social-links">
+
+            <a href="mailto:harjotmadhopuri@gmail.com" class="email">
+                📧 Email
+            </a>
+
+            <a href="https://github.com/machine0man" target="_blank">
+                <img src="images/skill-icons/github.png"> GitHub
+            </a>
+
+            <a href="https://www.linkedin.com/in/machine0man" target="_blank">
+                <img src="images/skill-icons/linkedin.png"> LinkedIn
+            </a>
+
+            <a href="https://www.instagram.com/" target="_blank">
+                <img src="images/skill-icons/instagram.png"> Instagram
+            </a>
+
+        </div>
+        <p
+            style="font-size: 12px; color: var(--text-dim); opacity: 0.8; letter-spacing: 0.3px; text-align: center; width: 100%;">
+            © 2026 Harjot Singh • Built with passion
+        </p>
+
+    </footer>
+
+
+    <script>
+        const canvas = document.getElementById("bg-canvas");
+        const ctx = canvas.getContext("2d");
+
+        let width = canvas.width = window.innerWidth;
+        let height = canvas.height = window.innerHeight;
+
+        const nodes = [];
+        const nodeCount = 50;
+
+        // Node class
+        class Node {
+            constructor() {
+                this.x = Math.random() * width;
+                this.y = Math.random() * height;
+                this.vx = (Math.random() - 0.5) * 0.2;
+                this.vy = (Math.random() - 0.5) * 0.2;
+                this.radius = 2 + Math.random() * 0.5;
+            }
+
+            move() {
+                this.x += this.vx;
+                this.y += this.vy;
+
+                if (this.x < 0 || this.x > width) this.vx *= -1;
+                if (this.y < 0 || this.y > height) this.vy *= -1;
+            }
+
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();
+                ctx.fill();
+            }
+        }
+
+        // Create nodes
+        for (let i = 0; i < nodeCount; i++) {
+            nodes.push(new Node());
+        }
+
+        // Draw edges between close nodes
+        function drawEdges() {
+            for (let i = 0; i < nodes.length; i++) {
+                for (let j = i + 1; j < nodes.length; j++) {
+                    const dx = nodes[i].x - nodes[j].x;
+                    const dy = nodes[i].y - nodes[j].y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist < 120) { // max distance to connect
+                        ctx.beginPath();
+                        ctx.moveTo(nodes[i].x, nodes[i].y);
+                        ctx.lineTo(nodes[j].x, nodes[j].y);
+                        ctx.strokeStyle = "rgba(255,255,255,0.2)"; // white lines
+                        ctx.lineWidth = 0.5;
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+
+        // Animation loop
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+            nodes.forEach(node => {
+                node.move();
+                node.draw();
+            });
+            drawEdges();
+            requestAnimationFrame(animate);
+        }
+
+        animate();
+
+        // Resize canvas on window resize
+        window.addEventListener("resize", () => {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        });
+
+        // Navigation active state
+        const navLinks = document.querySelectorAll('.nav-container a');
+        const sections = document.querySelectorAll('section');
+
+        function setActiveLink() {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= sectionTop - sectionHeight / 3) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', setActiveLink);
+    </script>
+
+    <script>
+        function showSkills(type) {
+
+            const sections = {
+                data: document.getElementById("data-skills"),
+                ml: document.getElementById("ml-skills"),
+                tech: document.getElementById("tech-skills")
+            };
+
+            const buttons = document.querySelectorAll(".toggle-btn");
+
+            // Hide all sections
+            Object.values(sections).forEach(sec => {
+                sec.style.display = "none";
+            });
+
+            // Remove active state
+            buttons.forEach(btn => btn.classList.remove("active"));
+
+            // Show selected
+            if (type === "data") {
+                sections.data.style.display = "grid";
+                buttons[0].classList.add("active");
+            }
+
+            if (type === "ml") {
+                sections.ml.style.display = "grid";
+                buttons[1].classList.add("active");
+            }
+
+            if (type === "tech") {
+                sections.tech.style.display = "grid";
+                buttons[2].classList.add("active");
+            }
+        }
+
+        const themeToggle = document.getElementById('theme-toggle');
+        const rootElement = document.documentElement;
+        const savedTheme = localStorage.getItem('theme');
+
+        function setTheme(theme) {
+            if (theme === 'light') {
+                rootElement.classList.add('light-theme');
+                themeToggle.textContent = '☀';
+                themeToggle.setAttribute('aria-label', 'Switch to dark mode');
+            } else {
+                rootElement.classList.remove('light-theme');
+                themeToggle.textContent = '☾';
+                themeToggle.setAttribute('aria-label', 'Switch to light mode');
+            }
+            localStorage.setItem('theme', theme);
+        }
+
+        themeToggle.addEventListener('click', () => {
+            const isLight = rootElement.classList.contains('light-theme');
+            setTheme(isLight ? 'dark' : 'light');
+        });
+
+        if (savedTheme) {
+            setTheme(savedTheme);
+        }
+    </script>
+    <script>
+        const menuToggle = document.getElementById("menu-toggle");
+        const navbar = document.getElementById("nav-menu");
+
+        menuToggle.addEventListener("click", () => {
+            navbar.classList.toggle("active");
+        });
+    </script>
+    <script>
+        const header = document.getElementById("mobileHeader");
+
+        window.addEventListener("scroll", () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.body.scrollHeight - window.innerHeight;
+
+            const scrollPercent = (scrollTop / docHeight) * 100;
+
+            if (scrollPercent > 20) {
+                header.classList.add("show");
+            } else {
+                header.classList.remove("show");
+            }
+        });
+    </script>
+</body>
+
+</html>
