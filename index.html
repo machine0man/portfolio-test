@@ -490,6 +490,17 @@
             }
         });
     </script>
-</body>
+
+<script>
+// Auto-cycle skills until click/hover
+(function(){const cats=['data','ml','tech'];let i=0,timer=setInterval(next,3500);
+function next(){i=(i+1)%3;const el=document.querySelectorAll('.skills-grid, .skills-section')[0];showSkills(cats[i]);
+ document.querySelectorAll('[id$="-skills"],.skills-grid').forEach(e=>{e.style.animation='slideIn .7s ease both'});}
+function stop(){clearInterval(timer)}
+document.querySelectorAll('.toggle-btn').forEach(b=>b.addEventListener('click',stop));
+const wrap=document.getElementById('about-skills-wrapper')||document.body;
+wrap.addEventListener('mouseenter',stop);
+})();
+</script></body>
 
 </html>
