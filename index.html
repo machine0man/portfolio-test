@@ -348,7 +348,7 @@
                     const dx = nodes[i].x - nodes[j].x;
                     const dy = nodes[i].y - nodes[j].y;
                     const dist = Math.sqrt(dx * dx + dy * dy);
-                    if (dist < 240) { // max distance to connect
+                    if (dist < 180) { // max distance to connect
                         ctx.beginPath();ctx.arc((nodes[i].x+nodes[j].x)/2,(nodes[i].y+nodes[j].y)/2,dist/2,0,Math.PI*2);
                         ctx.strokeStyle = "rgba(255,255,255,0.2)"; // white lines
                         ctx.lineWidth = 0.5;
