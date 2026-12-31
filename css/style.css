@@ -120,3 +120,12 @@ main,section,footer,.marquee{position:relative;z-index:3}
 .fog.one{right:-10vw;left:auto;width:95vw;height:42vh;bottom:-6vh;top:auto;animation:fogdrift 30s ease-in-out infinite alternate}
 .fog.two{right:8vw;left:auto;width:80vw;height:36vh;top:34vh;opacity:.75;animation:fogdrift 42s ease-in-out infinite alternate-reverse}
 @keyframes fogdrift{from{transform:translateX(4vw)}to{transform:translateX(-14vw)}}
+/* Header blends with bg, shrinks on scroll; remove glow/fig/leaf deco; portrait up */
+header{background:linear-gradient(180deg,rgba(255,247,232,.92),rgba(255,247,232,0));backdrop-filter:none;border-bottom:none;transition:all .45s ease}
+header.scrolled{background:rgba(255,247,232,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);box-shadow:0 10px 34px rgba(90,45,20,.14)}
+header.scrolled .nav{padding:10px 0}
+.nav{transition:padding .45s ease}
+.glow-orb,.fig-deco,.leaf-deco{display:none!important}
+.hero{align-items:start;padding-top:118px}
+.portrait{margin-top:-34px}
+.portrait img{object-position:center 18%}
