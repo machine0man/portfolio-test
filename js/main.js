@@ -4,3 +4,9 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.targe
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 const roles=['Data Analyst','Unity / XR Developer','SQL · Python · Power BI','Meta Quest VR Builder'];let ri=0,ci=0,del=false;const el=document.getElementById('role');
 (function type(){let word=roles[ri];el.textContent=word.slice(0,ci);if(!del){ci++;if(ci>word.length){del=true;return setTimeout(type,1300)}}else{ci--;if(ci===0){del=false;ri=(ri+1)%roles.length}}setTimeout(type,del?38:72)})();
+
+// falling marigold petals
+for(let i=0;i<26;i++){const m=document.createElement('div');m.className='marigold';
+m.style.left=Math.random()*100+'vw';m.style.animationDuration=(9+Math.random()*10)+'s';
+m.style.animationDelay=(-Math.random()*14)+'s';const sz=9+Math.random()*14;m.style.width=sz+'px';m.style.height=sz+'px';
+document.body.appendChild(m)}
