@@ -635,3 +635,5 @@ body.bg-burst{background:radial-gradient(circle at 50% 40%,rgba(251,191,36,.28),
 @keyframes pointburst{to{transform:scale(160);opacity:0}}
 .point-burst{border-color:rgba(94,234,212,.45);background:radial-gradient(circle,rgba(94,234,212,.14),transparent 70%)}
 body.bg-burst{background:radial-gradient(circle at 50% 40%,rgba(94,234,212,.22),transparent 60%),linear-gradient(160deg,#24344f,#162033 50%,#17303a)}
+.about-btn{background:rgba(94,234,212,.14);color:#5eead4!important;border:1px solid rgba(94,234,212,.45);box-shadow:none}
+.about-btn:hover{box-shadow:0 8px 22px rgba(94,234,212,.18)}
