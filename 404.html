@@ -120,7 +120,7 @@
             font-size: 14px;
         }
     </style>
-</head>
+<link rel="stylesheet" href="css/style.css"></head>
 
 <body>
 
@@ -171,5 +171,5 @@
 
 </div>
 
-</body>
+<div id="cursor-ring"></div><div id="cursor-dot"></div><script>const ring=document.getElementById('cursor-ring');let x=0,y=0,rx=0,ry=0;addEventListener('mousemove',e=>{x=e.clientX;y=e.clientY;document.getElementById('cursor-dot').style.transform=`translate(${x-3}px,${y-3}px)`});(function loop(){rx+=(x-rx)*.045;ry+=(y-ry)*.045;ring.style.transform=`translate(${rx-18}px,${ry-18}px)`;const d=Math.hypot(x-rx,y-ry);ring.classList.toggle('sad',d>70);ring.classList.toggle('happy',d<12);requestAnimationFrame(loop)})();document.querySelectorAll('a,button').forEach(e=>{e.addEventListener('mouseenter',()=>ring.classList.add('big'));e.addEventListener('mouseleave',()=>ring.classList.remove('big'))});</script></body>
 </html>
