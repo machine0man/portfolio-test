@@ -3,14 +3,14 @@
 *{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
 body{font-family:Inter,sans-serif;color:var(--ink);line-height:1.65;overflow-x:hidden;background:linear-gradient(180deg,#f3d9b8 0%,#f7ead9 34%,#efd7bd 68%,#e8c9a8 100%)}
 /* full-width PC layout */
-.wrap{width:100%;max-width:none;margin:0;padding:0 clamp(28px,4.5vw,84px)}
+.wrap{width:min(1240px,92vw);margin:0 auto;padding:0 8px}
 #bg,#leaves-back,#leaves-front{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none}
 #bg{z-index:0}#leaves-back{z-index:1}#leaves-front{z-index:40}
 .fog{position:fixed;left:-20vw;width:140vw;height:34vh;pointer-events:none;z-index:2;background:radial-gradient(ellipse at center,rgba(255,248,238,.75),rgba(255,248,238,0) 68%);filter:blur(18px);animation:fogdrift 26s ease-in-out infinite alternate}
 .fog.one{bottom:-8vh}.fog.two{top:38vh;opacity:.55;animation-duration:38s;animation-direction:alternate-reverse}
 @keyframes fogdrift{from{transform:translateX(-6vw)}to{transform:translateX(7vw)}}
 /* Canadian maple tree on the side */
-.tree{position:fixed;right:-40px;bottom:0;height:104vh;z-index:1;pointer-events:none;filter:drop-shadow(-18px 24px 34px rgba(90,40,10,.28))}
+.tree{position:fixed;left:-70px;bottom:0;height:108vh;z-index:1;pointer-events:none;transform:scaleX(-1);filter:drop-shadow(22px 28px 38px rgba(90,40,10,.32))}
 header{position:fixed;top:0;left:0;right:0;z-index:60;background:rgba(247,234,217,.82);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
 .nav{display:flex;justify-content:space-between;align-items:center;padding:16px 0}.logo{font-family:Fraunces,serif;font-size:24px;font-weight:700}.logo span{color:var(--accent)}
 .links{display:flex;gap:30px;align-items:center}.links a{color:var(--ink);text-decoration:none;font-weight:700}.links a:hover{color:var(--accent)}.hire{background:var(--accent);color:#fff!important;padding:11px 20px;border-radius:999px}
@@ -49,7 +49,7 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);displa
  .stats{grid-template-columns:1fr 1fr;gap:10px}.stat{padding:20px}.stat b{font-size:34px}
  section{padding:64px 0 4px}.head h2{font-size:42px}.card img{height:180px}
  .cta .btn{flex:1;text-align:center;padding:14px 12px}
- .tree{height:72vh;right:-190px;opacity:.38}
+ .tree{height:72vh;left:-210px;opacity:.38}
  .fog{height:24vh}
  #musicBtn{right:16px;bottom:16px;padding:12px 16px}
  .contact{padding:52px 20px;margin:64px 0 52px}
