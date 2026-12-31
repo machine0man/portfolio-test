@@ -110,3 +110,13 @@ main,section,footer,.marquee{position:relative;z-index:3}
 .glow-orb{z-index:2;opacity:.9}
 .fig-deco{width:110px}.leaf-deco{width:96px}
 .marigold{width:26px!important;height:26px!important;opacity:.95}
+/* Fog right+center to banyan/left, vertical vines only */
+.vines{background:none}
+.vines::before,.vines::after{top:50%;bottom:auto;width:100vh;height:64px;background:url('../images/vine.png') center/auto 64px repeat-x}
+.vines::before{left:0;transform:rotate(90deg) translateX(-50%);transform-origin:top left}
+.vines::after{right:0;left:auto;transform:rotate(-90deg) translateX(50%);transform-origin:top right}
+.fog{display:block!important;position:fixed;z-index:2;pointer-events:none;filter:blur(22px);
+ background:radial-gradient(ellipse at center,rgba(255,252,245,.88),rgba(255,252,245,0) 70%)}
+.fog.one{right:-10vw;left:auto;width:95vw;height:42vh;bottom:-6vh;top:auto;animation:fogdrift 30s ease-in-out infinite alternate}
+.fog.two{right:8vw;left:auto;width:80vw;height:36vh;top:34vh;opacity:.75;animation:fogdrift 42s ease-in-out infinite alternate-reverse}
+@keyframes fogdrift{from{transform:translateX(4vw)}to{transform:translateX(-14vw)}}
