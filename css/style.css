@@ -129,3 +129,18 @@ header.scrolled .nav{padding:10px 0}
 .hero{align-items:start;padding-top:118px}
 .portrait{margin-top:-34px}
 .portrait img{object-position:center 18%}
+/* Floating curved particles, fog readability, distant banyan */
+.banyan{opacity:.38;filter:blur(1.6px) saturate(.75);left:-150px;height:96vh}
+.fog{z-index:2;opacity:1}
+.fog.one{background:radial-gradient(ellipse at center,rgba(255,250,238,.96),rgba(255,250,238,.55) 55%,transparent 78%)}
+.fog.two{background:radial-gradient(ellipse at center,rgba(255,250,238,.92),rgba(255,250,238,.45) 58%,transparent 80%)}
+main,section{position:relative;z-index:4}
+@keyframes floatCurve{
+ 0%{transform:translate(0,0) rotate(0);opacity:0}
+ 12%{opacity:.95}
+ 30%{transform:translate(38px,-16vh) rotate(95deg);opacity:.75}
+ 50%{transform:translate(-26px,-34vh) rotate(185deg);opacity:1}
+ 70%{transform:translate(44px,-52vh) rotate(270deg);opacity:.65}
+ 88%{opacity:.9}
+ 100%{transform:translate(-18px,-78vh) rotate(360deg);opacity:0}}
+.marigold{top:auto;bottom:-40px;animation-name:floatCurve;animation-timing-function:ease-in-out}

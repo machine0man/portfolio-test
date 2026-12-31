@@ -7,7 +7,7 @@ const roles=['Data Analyst','Unity / XR Developer','SQL · Python · Power BI','
 
 // falling marigold petals
 for(let i=0;i<18;i++){const m=document.createElement('div');m.className='marigold';
-m.style.left=Math.random()*100+'vw';m.style.animationDuration=(20+Math.random()*18)+'s';
+m.style.left=Math.random()*100+'vw';m.style.animationDuration=(18+Math.random()*16)+'s';
 m.style.animationDelay=(-Math.random()*14)+'s';const sz=9+Math.random()*14;m.style.width=sz+'px';m.style.height=sz+'px';
 if(i%2)m.classList.add('leafy');document.body.appendChild(m)}
 // header scroll animation
