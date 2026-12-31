@@ -164,3 +164,6 @@ footer{background:linear-gradient(180deg,rgba(194,65,12,.22),rgba(194,65,12,.34)
 body.at-hero .banyan{opacity:.92;filter:blur(0) saturate(1);left:-55px}
 body.at-hero .fog{opacity:.45}
 .hero{min-height:100vh}
+/* Banyan connected to top */
+.banyan{top:-2vh;bottom:auto;height:104vh;object-fit:cover;object-position:left top}
+body.at-contact .banyan,body.at-hero .banyan{top:-2vh}
