@@ -580,3 +580,7 @@ html.light-theme header,html.light-theme .navbar{background:rgba(255,255,255,.55
 html.light-theme header{background:transparent!important;backdrop-filter:none;border:none;box-shadow:none}
 html.light-theme .navbar,html.light-theme .mobile-header{background:rgba(255,255,255,.45)!important;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.65);border-radius:50px;box-shadow:0 8px 28px rgba(15,23,42,.10)}
 html.light-theme .navbar a{color:#0f172a}
+body{font-family:Inter,system-ui,sans-serif;line-height:1.7}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:700;letter-spacing:-.01em}
+h3,.navbar a,button{font-family:Inter,sans-serif;font-weight:600}
+p{font-size:17px}
