@@ -1,11 +1,11 @@
 /* ===== Root Variables ===== */
 :root {
-    --bg-main: #222634;
+    --bg-main: #0b1220;
     --bg-card: #0000000d;
-    --accent: #259a57;
+    --accent: #2dd4bf;
     --text-main: #f1f5f9;
-    --text-dim: #94a3b8;
-    --border: #334155;
+    --text-dim: #a8b3c7;
+    --border: #1e3a4c;
     --navbar-bg: rgba(255, 255, 255, 0.1);
     --navbar-border: rgba(255, 255, 255, 0.3);
     --button-bg: rgba(255, 255, 255, 0.08);
@@ -15,7 +15,7 @@
 .light-theme {
     --bg-main: #f8fafc;
     --bg-card: rgba(255, 255, 255, 0.95);
-    --accent: #259a57;
+    --accent: #2dd4bf;
     --text-main: #0f172a;
     --text-dim: #475569;
     --border: #cbd5e1;
@@ -566,3 +566,5 @@ footer::before {
 html{scroll-behavior:smooth}h1,h2{letter-spacing:-.02em}a,button{transition:all .25s ease}
 .project-card:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(0,0,0,.35)}
 ::selection{background:#22c55e;color:#06281a}
+
+body{background:radial-gradient(1000px 600px at 20% 0%,rgba(45,212,191,.12),transparent),#0b1220}
