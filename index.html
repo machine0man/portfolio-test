@@ -313,8 +313,8 @@
         // Node class
         class Node {
             constructor() {
-                this.x = Math.random() * width;
-                this.y = Math.random() * height;
+                this.x = (nodes.length%10)/10*width + Math.random()*width/10;
+                this.y = Math.floor(nodes.length/10)/5*height + Math.random()*height/5;
                 this.vx = (Math.random() - 0.5) * 0.07;
                 this.vy = (Math.random() - 0.5) * 0.07;
                 this.radius = 2 + Math.random() * 0.5;
